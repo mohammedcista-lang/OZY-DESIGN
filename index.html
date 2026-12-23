@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102e63">
+<meta name="description" content="OZY DESIGN - أفكارك تستحق أن تُرى بطريقة مختلفة. نصمم الفكرة ونصنع الانطباع.">
+<title>OZY DESIGN | نصمم الفكرة ونصنع الانطباع</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--navy:#102e63;
+--dark:#091d40;
+--orange:#f47708;
+--light:#f5f7fb;
+--white:#fff;
+--text:#26344a;
+--muted:#788397;
+--border:#e8edf4;
+--shadow:0 15px 45px rgba(16,46,99,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'Cairo',sans-serif;color:var(--text);background:white;overflow-x:hidden;line-height:1.8}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1160px,92%);margin:auto}
+.section{padding:90px 0}
+.heading{text-align:center;margin-bottom:45px}
+.heading span{color:var(--orange);font-size:13px;font-weight:800;letter-spacing:2px}
+.heading h2{font-size:clamp(27px,4vw,39px);color:var(--navy);font-weight:900}
+.heading p{color:var(--muted);font-size:14px}
+.line{width:65px;height:4px;background:var(--orange);border-radius:10px;margin:13px auto}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.navbar{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo img{width:145px;height:65px;object-fit:contain}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;font-weight:800;transition:.3s}
+.nav-links a:hover{color:var(--orange)}
+.nav-contact{background:var(--navy);color:white!important;padding:10px 20px;border-radius:8px}
+.menu-btn{display:none;border:0;background:none;font-size:27px;color:var(--navy)}
+
+/* HERO */
+.hero{
+min-height:720px;padding:140px 0 80px;
+display:flex;align-items:center;
+background:radial-gradient(circle at 10% 20%,rgba(244,119,8,.1),transparent 30%),radial-gradient(circle at 90% 80%,rgba(16,46,99,.09),transparent 35%),white;
+overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero-badge{display:inline-block;background:#fff3e8;color:var(--orange);padding:7px 17px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,5.5vw,65px);line-height:1.4;font-weight:900;color:var(--navy);margin-bottom:18px}
+.hero h1 span{color:var(--orange)}
+.hero-description{color:var(--muted);max-width:510px;font-size:16px;margin-bottom:28px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 25px;border-radius:9px;font-size:14px;font-weight:800;transition:.3s;border:2px solid transparent}
+.primary{background:var(--orange);color:white}
+.primary:hover{background:#dc6500;transform:translateY(-3px)}
+.outline{color:var(--navy);border-color:var(--navy)}
+.outline:hover{background:var(--navy);color:white}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;max-width:470px;margin:auto;object-fit:contain;border-radius:20px;box-shadow:var(--shadow);background:white}
+
+/* ABOUT */
+.about{background:var(--light)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-image img{width:100%;height:420px;object-fit:contain;background:white;border-radius:20px;box-shadow:var(--shadow)}
+.about-content h2{font-size:30px;color:var(--navy);margin-bottom:15px}
+.about-content p{color:#68758a;font-size:14px;line-height:2.1;margin-bottom:13px}
+
+/* VISION */
+.vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.info-card{background:white;padding:30px;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);transition:.3s}
+.info-card:hover{transform:translateY(-6px);border-color:var(--orange)}
+.info-icon{width:55px;height:55px;background:#fff1e4;color:var(--orange);border-radius:14px;display:grid;place-items:center;font-size:25px;margin-bottom:16px}
+.info-card h3{color:var(--navy);font-size:22px;margin-bottom:10px}
+.info-card p{color:var(--muted);font-size:14px;line-height:2}
+
+/* SERVICES */
+.services{background:var(--light)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.service-card{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:.3s;border:1px solid #edf0f5}
+.service-card:hover{transform:translateY(-8px)}
+.service-image{height:210px;position:relative;overflow:hidden;background:#e8edf4}
+.service-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.service-card:hover .service-image img{transform:scale(1.07)}
+.service-number{position:absolute;top:15px;right:15px;width:43px;height:43px;border-radius:12px;background:var(--orange);color:white;display:grid;place-items:center;font-weight:900;direction:ltr}
+.service-body{padding:22px}
+.service-body h3{color:var(--navy);font-size:17px;margin-bottom:10px}
+.service-body p{font-size:13px;color:var(--muted);line-height:2}
+
+/* PORTFOLIO */
+.portfolio{background:white}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.filter-btn{background:#f1f4f9;color:var(--navy);border:1px solid transparent;padding:9px 22px;border-radius:30px;font-size:13px;font-weight:800;transition:.3s}
+.filter-btn.active,.filter-btn:hover{background:var(--navy);color:white}
+.portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.portfolio-item{position:relative;overflow:hidden;border-radius:13px;background:#eef1f5;aspect-ratio:4/4.5;cursor:pointer;animation:fadeIn .4s ease}
+.portfolio-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.portfolio-item:hover img{transform:scale(1.08)}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(9,29,64,.8));opacity:0;transition:.3s;display:flex;align-items:end;justify-content:space-between;padding:15px;color:white}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-name{font-size:13px;font-weight:800}
+.zoom-icon{width:38px;height:38px;background:var(--orange);border-radius:50%;display:grid;place-items:center;font-size:22px}
+
+/* VALUES */
+.values{background:var(--light)}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.value-card{background:white;padding:25px 18px;text-align:center;border-radius:15px;border-bottom:4px solid var(--orange);box-shadow:var(--shadow);transition:.3s}
+.value-card:hover{transform:translateY(-5px)}
+.value-icon{font-size:32px;margin-bottom:10px;color:var(--orange)}
+.value-card h3{color:var(--navy);font-size:16px;margin-bottom:8px}
+.value-card p{color:var(--muted);font-size:12px}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.why-content h2{color:var(--navy);font-size:30px;margin-bottom:18px}
+.why-content p{color:var(--muted);font-size:15px;line-height:2.2}
+.why-image img{width:100%;height:390px;object-fit:cover;border-radius:20px}
+
+/* CTA */
+.cta{background:linear-gradient(120deg,var(--dark),var(--navy));color:white;text-align:center;padding:80px 20px}
+.cta h2{font-size:clamp(25px,4vw,40px);margin-bottom:12px}
+.cta p{color:#d1d9e7;margin-bottom:25px;font-size:15px}
+
+/* FOOTER */
+footer{background:#071832;color:white;padding:50px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo{width:170px;height:75px;object-fit:contain;background:white;border-radius:8px;margin-bottom:15px}
+.footer-grid h3{color:var(--orange);font-size:18px;margin-bottom:15px}
+.footer-grid p,.footer-grid a{font-size:13px;color:#bdc9d9;display:block;margin-bottom:9px}
+.footer-grid a:hover{color:white}
+.copyright{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding-top:20px;color:#9eacc0;font-size:12px}
+
+/* WHATSAPP */
+.whatsapp-float{position:fixed;bottom:25px;left:23px;z-index:900;width:60px;height:60px;background:#25D366;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 22px rgba(37,211,102,.4);transition:.3s}
+.whatsapp-float:hover{transform:scale(1.1)}
+.whatsapp-float svg{width:32px;height:32px;fill:white}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(4,13,30,.95);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal img{max-width:90%;max-height:85vh;object-fit:contain;border-radius:10px}
+.modal-close{position:absolute;top:15px;right:25px;color:white;background:none;border:0;font-size:40px}
+.modal-prev,.modal-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:white;border:0;width:45px;height:45px;border-radius:50%;font-size:25px}
+.modal-prev{right:20px}.modal-next{left:20px}
+.modal-counter{position:absolute;bottom:18px;color:white;font-size:13px}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(25px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* MOBILE */
+@media(max-width:900px){
+.nav-links{gap:12px}
+.nav-links a{font-size:11px}
+.portfolio-grid{grid-template-columns:repeat(3,1fr)}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.values-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+.navbar{height:68px}
+.logo img{width:120px;height:55px}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:68px;right:0;left:0;background:white;flex-direction:column;align-items:stretch;gap:0;padding:12px 5%;box-shadow:var(--shadow)}
+.nav-links.open{display:flex}
+.nav-links a{padding:12px;font-size:14px;border-bottom:1px solid var(--border)}
+.nav-contact{margin-top:8px;text-align:center}
+.hero{min-height:auto;padding:120px 0 65px}
+.hero-grid,.about-grid,.vision-grid,.why-grid{grid-template-columns:1fr}
+.hero-grid{text-align:center}
+.hero-description{margin-right:auto;margin-left:auto}
+.hero-buttons{justify-content:center}
+.hero-visual{margin-top:20px}
+.hero-visual img{max-width:330px}
+.section{padding:65px 0}
+.about-image img{height:290px}
+.services-grid{grid-template-columns:1fr}
+.service-image{height:220px}
+.portfolio-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.portfolio-item{aspect-ratio:3/4}
+.portfolio-overlay{opacity:1}
+.portfolio-name{font-size:11px}
+.values-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.value-card{padding:18px 10px}
+.footer-grid{grid-template-columns:1fr;gap:25px}
+.why-image img{height:270px}
+.modal-prev{right:8px}
+.modal-next{left:8px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+<a href="#home" class="logo">
+<img src="images/ozy.jpg" alt="OZY DESIGN">
+</a>
+<button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+<nav class="nav-links" id="navLinks">
+<a href="#home">الرئيسية</a>
+<a href="#about">من نحن</a>
+<a href="#services">خدماتنا</a>
+<a href="#portfolio">أعمالنا</a>
+<a href="#values">قيمنا</a>
+<a href="#contact" class="nav-contact">تواصل معنا</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div class="reveal">
+<span class="hero-badge">OZY DESIGN | CREATIVE STUDIO</span>
+<h1>أفكارك تستحق أن تُرى <span>بطريقة مختلفة.</span></h1>
+<p class="hero-description">
+نحوّل أفكارك إلى رؤية بصرية متكاملة، بتعبّر عنك،
+وبتخلي علامتك التجارية مختلفة وسط المنافسين.
+</p>
+<div class="hero-buttons">
+<a href="#portfolio" class="btn primary">اكتشف أعمالنا ↙</a>
+<a href="#contact" class="btn outline">ابدأ مشروعك معنا</a>
+</div>
+</div>
+<div class="hero-visual reveal">
+<img src="images/ozy.jpg" alt="شعار شركة أوزي للتصميم">
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+<div class="container about-grid">
+<div class="about-image reveal">
+<img src="images/ozy.jpg" alt="OZY DESIGN">
+</div>
+<div class="about-content reveal">
+<span style="color:var(--orange);font-weight:800">WHO WE ARE</span>
+<h2>من نحن؟</h2>
+<div class="line" style="margin-right:0"></div>
+<p>في أوزي، بنؤمن إنو كل فكرة وراها حكاية، وكل مشروع عندو هوية بتستحق تظهر بصورة تليق بيهو. وهنا بيبدأ دورنا!</p>
+<p>نحن ما بنصمم مجرد شعارات أو صور جميلة، نحن بنحوّل أفكارك لرؤية بصرية متكاملة، بتعبّر عنك، وبتخلي علامتك التجارية مختلفة وسط المنافسين.</p>
+<p>من أول فكرة بتخطر في بالك، لحد آخر تفصيلة في التصميم، بنشتغل بشغف واهتمام عشان نطلع ليك نتيجة تتجاوز توقعاتك.</p>
+<p><strong style="color:var(--navy)">أوزي.. لأنو التفاصيل الصغيرة هي البتصنع الفرق الكبير.</strong></p>
+</div>
+</div>
+</section>
+
+<!-- VISION AND MISSION -->
+<section class="section">
+<div class="container">
+<div class="heading reveal">
+<span>OUR PURPOSE</span>
+<h2>رؤيتنا ورسالتنا</h2>
+<div class="line"></div>
+</div>
+<div class="vision-grid">
+<div class="info-card reveal">
+<div class="info-icon">◎</div>
+<h3>رؤيتنا</h3>
+<p>طموحنا ما بس نكون شركة تصميم، طموحنا نكون الاسم البخطر في بالك أول ما تفكر تطوّر مشروعك أو تصنع ليهو هوية مميزة. نسعى نكون شركاء نجاح للعلامات التجارية والأفكار الطموحة، ونقدم إبداع يخلي كل تصميم عندو بصمة خاصة وأثر ما بنسى.</p>
+</div>
+<div class="info-card reveal">
+<div class="info-icon">✦</div>
+<h3>رسالتنا</h3>
+<p>فكرتك عندنا ما مجرد طلب تصميم، دي بداية حكاية جديدة. رسالتنا إننا نسمعك، نفهم احتياجك، ونحوّل رؤيتك لتصاميم احترافية تجمع بين الجمال والابتكار والهدف، باستخدام أحدث أدوات التصميم وبعين تهتم بأدق التفاصيل.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+<div class="container">
+<div class="heading reveal">
+<span>WHAT WE DO</span>
+<h2>خدماتنا</h2>
+<div class="line"></div>
+<p>حلول إبداعية متكاملة تناسب طموحات مشروعك.</p>
+</div>
+
+<div class="services-grid">
+
+<article class="service-card reveal">
+<div class="service-image">
+<img loading="lazy" src="https://images.unsplash.com/photo-1634942536790-2534dbd5c9c8?auto=format&fit=crop&w=800&q=85" alt="صناعة الهوية البصرية">
+<span class="service-number">01</span>
+</div>
+<div class="service-body">
+<h3>صناعة الهوية البصرية</h3>
+<p>بنصنع لعلامتك التجارية شخصية متكاملة تبدأ من الشعار، وتمتد للألوان والخطوط والمطبوعات، عشان يكون عندك حضور مميز وسهل التعرّف عليه.</p>
+</div>
+</article>
+
+<article class="service-card reveal">
+<div class="service-image">
+<img loading="lazy" src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=85" alt="التصميم الرقمي والتسويقي">
+<span class="service-number">02</span>
+</div>
+<div class="service-body">
+<h3>التصميم الرقمي والتسويقي</h3>
+<p>بنخلي محتواك يتكلم عنك! تصاميم سوشيال ميديا، إعلانات وحملات تسويقية تلفت الانتباه وتوصل رسالتك بالطريقة الصح.</p>
+</div>
+</article>
+
+<article class="service-card reveal">
+<div class="service-image">
+<img loading="lazy" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=85" alt="تصميم المواقع وتجربة المستخدم">
+<span class="service-number">03</span>
+</div>
+<div class="service-body">
+<h3>تصميم المواقع وتجربة المستخدم</h3>
+<p>بنصمم واجهات ومواقع إلكترونية عصرية، تجمع بين الشكل الجذاب وسهولة الاستخدام، عشان ندي جمهورك تجربة مريحة ومميزة.</p>
+</div>
+</article>
+
+<article class="service-card reveal">
+<div class="service-image">
+<img loading="lazy" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=85" alt="تصميم العبوات والتغليف">
+<span class="service-number">04</span>
+</div>
+<div class="service-body">
+<h3>تصميم العبوات والتغليف</h3>
+<p>أول انطباع عن منتجك ببدأ من شكله. عشان كدا بنصمم عبوات وتغليف يبرز شخصية منتجك ويخليه يلفت الأنظار.</p>
+</div>
+</article>
+
+<article class="service-card reveal">
+<div class="service-image">
+<img loading="lazy" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="تصميم الدعوات والمناسبات">
+<span class="service-number">05</span>
+</div>
+<div class="service-body">
+<h3>تصميم الدعوات والمناسبات</h3>
+<p>لكل مناسبة فرحتها الخاصة، ونحن بنضيف ليها لمستنا الإبداعية. بنصمم دعوات عقد القران والزواج، أعياد الميلاد، حفلات التخرج والمناسبات الخاصة، بتصاميم تعكس جمال اللحظة وتخليها ذكرى مميزة.</p>
+</div>
+</article>
+
+<article class="service-card reveal">
+<div class="service-image">
+<img loading="lazy" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="المطبوعات وتجهيز الفعاليات">
+<span class="service-number">06</span>
+</div>
+<div class="service-body">
+<h3>المطبوعات وتجهيز الفعاليات</h3>
+<p>من البروشورات والكتيبات للوحات الإعلانية ومواد المعارض والمؤتمرات، بنهتم بكل تفصيلة عشان تظهر أعمالك بصورة احترافية.</p>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio" id="portfolio">
+<div class="container">
+<div class="heading reveal">
+<span>OUR CREATIVE WORK</span>
+<h2>معرض أعمالنا</h2>
+<div class="line"></div>
+<p>كل تصميم عندو حكاية.. وكل فكرة تستحق أن تُرى.</p>
+</div>
+
+<div class="filters">
+<button class="filter-btn active" data-filter="all">كل الأعمال (26)</button>
+<button class="filter-btn" data-filter="ozy">المجموعة الأولى (14)</button>
+<button class="filter-btn" data-filter="mo">المجموعة الثانية (12)</button>
+</div>
+
+<div class="portfolio-grid" id="portfolioGrid"></div>
+</div>
+</section>
+
+<!-- VALUES -->
+<section class="section values" id="values">
+<div class="container">
+<div class="heading reveal">
+<span>OUR VALUES</span>
+<h2>قيمنا</h2>
+<div class="line"></div>
+</div>
+<div class="values-grid">
+
+<div class="value-card reveal">
+<div class="value-icon">✦</div>
+<h3>الإبداع بلا حدود</h3>
+<p>ما بنحب التكرار، وكل مشروع بالنسبة لينا فرصة نطلع بفكرة جديدة ومختلفة.</p>
+</div>
+
+<div class="value-card reveal">
+<div class="value-icon">◇</div>
+<h3>الجودة في كل تفصيلة</h3>
+<p>بنؤمن إنو التصميم المميز ما صدفة، بل نتيجة اهتمام بالتفاصيل ودقة في التنفيذ.</p>
+</div>
+
+<div class="value-card reveal">
+<div class="value-icon">✓</div>
+<h3>الالتزام والاحترافية</h3>
+<p>وقتك مهم بالنسبة لينا، عشان كدا بنحترم المواعيد وبنحرص على تسليم أعمالنا بالجودة المتفق عليها.</p>
+</div>
+
+<div class="value-card reveal">
+<div class="value-icon">♡</div>
+<h3>العميل شريك نجاحنا</h3>
+<p>بنسمع ليك، بنفهم رؤيتك، وبنشتغل معاك خطوة بخطوة لحد ما تصل للنتيجة البتتمناها.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WHY OZY -->
+<section class="section">
+<div class="container why-grid">
+<div class="why-content reveal">
+<span style="color:var(--orange);font-weight:800">WHY CHOOSE US?</span>
+<h2>ليه تختار أوزي؟</h2>
+<p>لأننا ما بنكتفي إننا نصمم ليك حاجة شكلها جميل، بنسعى نصنع ليك حاجة عندها معنى، وبتوصل رسالتك، وبتخلي الناس تتذكرك.</p>
+<br>
+<a href="#contact" class="btn primary">خلينا نبدأ معاك</a>
+</div>
+<div class="why-image reveal">
+<img loading="lazy" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85" alt="الإبداع والتصميم">
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+<div class="container reveal">
+<h2>عندك فكرة؟ خلينا نحولها لإبداع!</h2>
+<p>سواء عندك مشروع جديد، علامة تجارية عايز تطورها، أو مناسبة عايز تخليها مختلفة.. أوزي جاهزة تبدأ معاك.</p>
+<a href="https://wa.me/249993094671?text=مرحباً%20OZY%20DESIGN،%20عايز%20أستفسر%20عن%20خدماتكم." target="_blank" rel="noopener" class="btn primary">تواصل معنا عبر واتساب ↗</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<img src="images/ozy.jpg" class="footer-logo" alt="OZY DESIGN">
+<p>نصمم الفكرة.. ونصنع الانطباع.</p>
+</div>
+<div>
+<h3>روابط سريعة</h3>
+<a href="#home">الرئيسية</a>
+<a href="#about">من نحن</a>
+<a href="#services">خدماتنا</a>
+<a href="#portfolio">معرض الأعمال</a>
+<a href="#values">قيمنا</a>
+</div>
+<div>
+<h3>تواصل معنا</h3>
+<p>واتساب: 0993094671</p>
+<a href="https://wa.me/249993094671" target="_blank" rel="noopener">مراسلتنا على واتساب ↗</a>
+</div>
+</div>
+<div class="copyright">
+© <span id="year"></span> OZY DESIGN. جميع الحقوق محفوظة.
+<br>نصمم الفكرة.. ونصنع الانطباع.
+</div>
+</div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="whatsapp-float" href="https://wa.me/249993094671" target="_blank" rel="noopener" aria-label="واتساب OZY DESIGN">
+<svg viewBox="0 0 32 32">
+<path d="M16 3C9 3 3.3 8.5 3.3 15.4c0 2.4.7 4.7 2 6.7L3 29l7.2-2.1c1.8 1 3.8 1.5 5.8 1.5h.1c7 0 12.6-5.7 12.6-12.6C28.7 8.9 23 3 16 3zm0 23.2c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.3 1.2 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.6 9.8 10.3 5 16 5s10.3 4.7 10.3 10.5S21.7 26.2 16 26.2zm5.7-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6s-.7-1.8-1-2.4c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.7 1.1 3.1 1.3 3.3c.1.2 2.2 3.5 5.4 4.8 3.2 1.2 3.2.8 3.8.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/>
+</svg>
+</a>
+
+<!-- IMAGE VIEWER -->
+<div class="modal" id="imageModal" role="dialog" aria-modal="true">
+<button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+<button class="modal-prev" id="modalPrev" aria-label="السابق">❯</button>
+<img src="" alt="معاينة التصميم" id="modalImage">
+<button class="modal-next" id="modalNext" aria-label="التالي">❮</button>
+<div class="modal-counter" id="modalCounter"></div>
+</div>
+
+<script>
+// جميع الصور الـ26
+const portfolioImages = [
+...Array.from({length:14},(_,i)=>({
+name:`${i+1}ozy.jpg`,
+category:'ozy',
+title:`OZY DESIGN ${String(i+1).padStart(2,'0')}`
+})),
+...Array.from({length:12},(_,i)=>({
+name:`Mo${i+1}.jpg`,
+category:'mo',
+title:`OZY DESIGN ${String(i+15).padStart(2,'0')}`
+}))
+];
+
+const grid=document.getElementById('portfolioGrid');
+
+portfolioImages.forEach((item,index)=>{
+const card=document.createElement('div');
+card.className='portfolio-item';
+card.dataset.category=item.category;
+card.innerHTML=`
+<img src="images/${item.name}" alt="${item.title}" loading="lazy">
+<div class="portfolio-overlay">
+<span class="portfolio-name">${item.title}</span>
+<span class="zoom-icon">+</span>
+</div>`;
+card.addEventListener('click',()=>openImage(index));
+grid.appendChild(card);
+});
+
+// القائمة
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+navLinks.classList.toggle('open');
+menuBtn.textContent=navLinks.classList.contains('open')?'✕':'☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+link.addEventListener('click',()=>{
+navLinks.classList.remove('open');
+menuBtn.textContent='☰';
+});
+});
+
+// تصفية المعرض
+document.querySelectorAll('.filter-btn').forEach(button=>{
+button.addEventListener('click',()=>{
+document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+
+const filter=button.dataset.filter;
+
+document.querySelectorAll('.portfolio-item').forEach((item)=>{
+item.style.display=(filter==='all'||item.dataset.category===filter)?'block':'none';
+});
+});
+});
+
+// تكبير الصور
+const modal=document.getElementById('imageModal');
+const modalImage=document.getElementById('modalImage');
+const modalCounter=document.getElementById('modalCounter');
+let currentImage=0;
+
+function visibleItems(){
+return portfolioImages
+.map((item,index)=>({item,index}))
+.filter(({item})=>{
+const el=[...grid.children].find(c=>c.querySelector('img').getAttribute('src')==='images/'+item.name);
+return el&&el.style.display!=='none';
+});
+}
+
+function openImage(index){
+const items=visibleItems();
+const selected=items.findIndex(x=>x.index===index);
+currentImage=selected>=0?selected:0;
+showImage();
+modal.classList.add('show');
+document.body.style.overflow='hidden';
+}
+
+function showImage(){
+const items=visibleItems();
+if(!items.length)return;
+const entry=items[currentImage];
+modalImage.src='images/'+entry.item.name;
+modalCounter.textContent=`${currentImage+1} / ${items.length}`;
+}
+
+function changeImage(direction){
+const items=visibleItems();
+currentImage=(currentImage+direction+items.length)%items.length;
+showImage();
+}
+
+document.getElementById('modalPrev').addEventListener('click',()=>changeImage(-1));
+document.getElementById('modalNext').addEventListener('click',()=>changeImage(1));
+
+function closeModal(){
+modal.classList.remove('show');
+document.body.style.overflow='';
+}
+
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+
+document.addEventListener('keydown',e=>{
+if(!modal.classList.contains('show'))return;
+if(e.key==='Escape')closeModal();
+if(e.key==='ArrowLeft')changeImage(1);
+if(e.key==='ArrowRight')changeImage(-1);
+});
+
+// ظهور العناصر
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// السنة
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
